@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curiosity Freak</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔭</text></svg>">
+  <style>
+    :root { --bg: #08101f; --panel: rgba(11, 21, 42, 0.86); --line: rgba(217, 178, 111, 0.24); --text: #f3f1ea; --muted: #b3bdd0; --gold: #d9b26f; --gold-hi: #f0d39a; --good: #35c495; }
+    * { box-sizing: border-box; }
+    html { font-size: clamp(18px, 0.55vw + 12px, 30px); }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 30% 10%, #16264d 0%, #08101f 60%); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+    main { padding: 5vh 6vw 4rem; }
+    h1 { margin: 0; font-size: 4rem; line-height: 1; color: var(--gold-hi); }
+    h2.section { margin: 2.6rem 0 0.3rem; font-size: 1.8rem; }
+    .section-sub { margin: 0 0 1.2rem; color: var(--muted); }
+    .tag { font-size: 1.3rem; color: var(--muted); margin: 0.8rem 0 1.6rem; max-width: 52rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 1.4rem; }
+    a.card { display: block; text-decoration: none; color: inherit; padding: 1.6rem 1.8rem; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); transition: transform 0.15s, border-color 0.15s; position: relative; }
+    a.card:hover, a.card:focus-visible { transform: translateY(-4px); border-color: var(--gold); outline: none; }
+    .icon { font-size: 3rem; }
+    .card h3 { margin: 0.3rem 0 0.3rem; font-size: 1.7rem; color: var(--gold-hi); }
+    .card p { margin: 0; }
+    .card .what { margin-top: 0.8rem; color: var(--muted); font-size: 0.92rem; }
+    .badge { position: absolute; top: 1.2rem; right: 1.2rem; font-size: 0.8rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: rgba(217,178,111,0.18); color: var(--gold-hi); }
+    .mine { position: absolute; bottom: 1.1rem; right: 1.3rem; font-size: 0.85rem; color: var(--good); font-weight: 700; }
+    .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1rem; margin-bottom: 0.4rem; }
+    .how div { padding: 0.9rem 1.1rem; border-radius: 16px; border: 1px dashed var(--line); color: var(--muted); font-size: 0.95rem; }
+    .how b { color: var(--text); display: block; }
+    footer { margin-top: 3rem; color: #7f8ba3; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Curiosity Freak</h1>
+    <p class="tag">Games for people who can't stop asking "what happens if…?" Real science, explained in plain words. No ads, no logins.</p>
+
+    <h2 class="section">🏆 Brain Challenges</h2>
+    <p class="section-sub">A new puzzle every day, the same for everyone. Beat your friends' times.</p>
+    <div class="how">
+      <div><b>1. Solve today's puzzle</b>Everyone in the world gets the same one.</div>
+      <div><b>2. Challenge a friend</b>Your link opens the exact puzzle, with your score to beat.</div>
+      <div><b>3. Fastest wins</b>Penalties for guessing keep it honest.</div>
+    </div>
+    <div class="grid">
+      <a class="card" href="case-files/index.html" data-key="case" data-kind="time"><span class="badge">Daily · fastest wins</span>
+        <div class="icon">🕵️</div><h3>Case Files</h3>
+        <p>Someone sabotaged the lab. Four suspects, a handful of clues, one answer. Crack it by pure logic; every wrong accusation costs you two minutes.</p>
+        <p class="what">Deduction · logic grids</p></a>
+      <a class="card" href="matrix-mind/index.html" data-key="matrix" data-kind="points"><span class="badge">Daily · 15 puzzles</span>
+        <div class="icon">🧩</div><h3>Matrix Mind</h3>
+        <p>Find the missing piece in 15 visual patterns that get harder and harder. Speed and accuracy both count.</p>
+        <p class="what">Abstract reasoning · pattern rules</p></a>
+      <a class="card" href="calder/index.html" data-key="calder" data-kind="time"><span class="badge">Daily · fastest wins</span>
+        <div class="icon">⚖️</div><h3>Calder</h3>
+        <p>Five shapes, hidden weights, a two-level mobile. Use the tilt to work out the weights and balance it.</p>
+        <p class="what">Torque · the law of the lever</p></a>
+      <a class="card" href="ripple/index.html" data-key="ripple" data-kind="time"><span class="badge">Daily · fastest wins</span>
+        <div class="icon">🌊</div><h3>Ripple</h3>
+        <p>Drop stones so the waves pile up under the lily pads and cancel out under the sleeping frog.</p>
+        <p class="what">Wave interference</p></a>
+      <a class="card" href="orbit/index.html" data-key="orbit" data-kind="time"><span class="badge">Daily · fastest wins</span>
+        <div class="icon">🪐</div><h3>Orbit Garden</h3>
+        <p>Place planets so their gravity slingshots a comet through every ring. You only see the start of the path.</p>
+        <p class="what">Newton's gravity · prediction</p></a>
+      <a class="card" href="quarry/index.html" data-key="quarry" data-kind="pct"><span class="badge">Daily · best match</span>
+        <div class="icon">💥</div><h3>Quarry</h3>
+        <p>Place explosive charges inside layered rock and blast it into the shape of the day.</p>
+        <p class="what">Blast physics · rock strength</p></a>
+    </div>
+
+    <h2 class="section">🔬 Explore</h2>
+    <p class="section-sub">Sandbox science: play, poke and find out.</p>
+    <div class="grid">
+      <a class="card" href="bake-a-universe/index.html"><div class="icon">🌌</div><h3>Bake a Universe</h3>
+        <p>Set three dials at the Big Bang and watch 13.8 billion years unfold in a minute.</p><p class="what">Cosmology · history of discovery</p></a>
+      <a class="card" href="atom-kitchen/index.html"><div class="icon">⚛️</div><h3>Atom Kitchen</h3>
+        <p>Build any atom, fuse nuclei like a star, and mix any elements to see what forms, and when entropy tears it apart.</p><p class="what">Nuclear physics · chemistry · thermodynamics</p></a>
+      <a class="card" href="critical-mass/index.html"><div class="icon">☢️</div><h3>Critical Mass</h3>
+        <p>Start a chain reaction, squeeze the core to see what force does, then hold a reactor steady.</p><p class="what">Fission · neutrons · feedback</p></a>
+      <a class="card" href="fireworks/index.html"><div class="icon">🎆</div><h3>Firework Forge</h3>
+        <p>Design shells with real metal salts and learn why strontium burns red and the boom comes late.</p><p class="what">Emission spectra · speed of sound</p></a>
+    </div>
+    <footer>Built with open-source tools: RDKit and 3Dmol.js (BSD-3-Clause). Element and compound data from PubChem (NIH). Scores stay in your browser.</footer>
+  </main>
+  <script>
+    // show today's personal best on each daily card (stored only in this browser)
+    (function () {
+      const day = Math.floor((Date.now() - Date.UTC(2026, 11, 1)) / 86400000) + 1;
+      const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+      document.querySelectorAll('a.card[data-key]').forEach((a) => {
+        let v = null;
+        try { v = a.dataset.key === 'quarry' ? localStorage.getItem(`quarry.best.${day}`) : localStorage.getItem(`cf.best.${a.dataset.key}.${day}`); } catch (e) { v = null; }
+        if (v == null) return;
+        const s = document.createElement('span'); s.className = 'mine';
+        s.textContent = a.dataset.kind === 'time' ? `✓ today ${fmt(+v)}` : a.dataset.kind === 'pct' ? `✓ today ${v}%` : `✓ today ${(+v).toLocaleString()} pts`;
+        a.append(s);
+      });
+    })();
+  </script>
+</body>
+</html>

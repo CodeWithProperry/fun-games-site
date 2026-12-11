@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case Files · Curiosity Freak</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕵️</text></svg>">
+  <link rel="stylesheet" href="../common/base.css?v=3">
+  <style>
+    .stage { background: radial-gradient(ellipse at center, #1a2440 0%, #08101f 80%); overflow: auto; display: flex; align-items: center; justify-content: center; padding: 1.4rem; }
+    .clues { counter-reset: c; list-style: none; padding: 0; margin: 0.6rem 0; display: grid; gap: 0.45rem; }
+    .clues li { counter-increment: c; padding: 0.55rem 0.8rem 0.55rem 2.6rem; position: relative; border-radius: 12px; background: rgba(243,241,234,0.06); cursor: pointer; font-size: 1.02rem; }
+    .clues li::before { content: counter(c); position: absolute; left: 0.8rem; top: 0.55rem; color: var(--gold); font-weight: 800; }
+    .clues li.done { opacity: 0.4; text-decoration: line-through; }
+    .blur { filter: blur(7px); pointer-events: none; user-select: none; }
+    .grid-wrap { display: grid; gap: 0; }
+    .lg { border-collapse: collapse; font-size: clamp(13px, 1.05vw, 26px); }
+    .lg th { font-weight: 650; color: var(--muted); padding: 0.25rem 0.4rem; white-space: nowrap; }
+    .lg th.col { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; height: 8.5rem; vertical-align: bottom; }
+    .lg th.row { text-align: right; }
+    .lg td { width: 2.4em; height: 2.4em; border: 1px solid rgba(243,241,234,0.18); text-align: center; cursor: pointer; font-weight: 800; font-size: 1.2em; user-select: none; }
+    .lg td:hover { background: rgba(240,211,154,0.12); }
+    .lg td.x { color: var(--bad); }
+    .lg td.y { color: var(--good); background: rgba(53,196,149,0.15); }
+    .lg td.gap { border: none; cursor: default; background: none; }
+    .lg td.bl { border-left: 3px solid var(--gold); }
+    .lg tr.bt td { border-top: 3px solid var(--gold); }
+    .clock { font-size: 3.2rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--gold-hi); line-height: 1; }
+    .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+    .pick button { text-align: left; font-size: 0.92rem; }
+    .scene { padding: 0.8rem 1rem; border-radius: 14px; border: 1px solid var(--bad); background: rgba(226,102,79,0.1); margin: 0.6rem 0; }
+    .shake { animation: shake 0.4s; }
+    @keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Curiosity Freak</a>
+    <span class="game">🕵️ Case Files</span>
+    <span class="spacer"></span>
+    <button data-open-dict>📖 Dictionary</button>
+  </header>
+  <main class="page">
+    <section class="side" id="file"></section>
+    <section class="stage" id="stage"></section>
+    <section class="side info" id="info"></section>
+  </main>
+  <div id="banner" class="banner hidden" style="position:fixed;top:5.4rem"></div>
+  <script src="../common/cf.js?v=3"></script>
+  <script src="gen.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

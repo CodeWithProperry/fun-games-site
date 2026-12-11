@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ripple · Curiosity Freak</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+  <link rel="stylesheet" href="../common/base.css?v=3">
+  <style>.clock { font-size: 3.2rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--gold-hi); line-height: 1; } .stage canvas { cursor: crosshair; }</style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Curiosity Freak</a>
+    <span class="game">🌊 Ripple</span>
+    <span class="spacer"></span>
+    <button data-open-dict>📖 Dictionary</button>
+  </header>
+  <main class="page">
+    <section class="side">
+      <h2>Wake the lilies, let the frog sleep</h2>
+      <p class="lead" data-terms>Drop up to three stones in the pond. Their ripples add up. Make the water rock all three lily pads, while the frog's pad stays calm.</p>
+      <div class="card">
+        <h3>How waves add up</h3>
+        <p class="sub" data-terms>Where crests meet crests, the waves add up into big swells (constructive interference). Where a crest meets a trough, they cancel out into calm water (destructive interference).</p>
+        <p class="sub" data-terms>So what matters is the difference in distance from each stone: whole wavelengths add, half wavelengths cancel.</p>
+      </div>
+      <p class="sub">Tap to drop a stone, drag to move it, tap a stone to remove it. Fastest time wins; fewer stones earn bragging rights.</p>
+      <div class="row"><button id="today">📅 Today's pond</button><button id="practice">🎲 Practice</button></div>
+    </section>
+    <section class="stage"><canvas id="cv"></canvas></section>
+    <section class="side info" id="info"></section>
+  </main>
+  <div id="banner" class="banner hidden" style="position:fixed;top:5.4rem"></div>
+  <script src="../common/cf.js?v=3"></script>
+  <script src="app.js"></script>
+</body>
+</html>

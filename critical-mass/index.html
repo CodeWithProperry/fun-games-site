@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Critical Mass · Curiosity Freak</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☢️</text></svg>">
+  <link rel="stylesheet" href="../common/base.css?v=3">
+  <style>
+    .levels { display: grid; gap: 0.45rem; }
+    .levels button { text-align: left; display: flex; justify-content: space-between; gap: 0.6rem; }
+    .levels button .done { color: var(--good); }
+    .readout { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.6rem 0; }
+    .readout div { padding: 0.6rem 0.8rem; border-radius: 12px; background: rgba(243, 241, 234, 0.05); }
+    .readout span { display: block; color: var(--muted); font-size: 0.85rem; }
+    .readout b { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+    .kbig { font-size: 2.6rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+    #graph { width: 100%; height: 11rem; display: block; border-radius: 12px; border: 1px solid var(--line); background: rgba(243, 241, 234, 0.03); }
+    .goal { padding: 0.8rem 1rem; border-radius: 14px; border: 1px solid var(--gold); background: rgba(217, 178, 111, 0.08); margin: 0.8rem 0; }
+    .goal b { color: var(--gold-hi); }
+    .progress { height: 0.6rem; border-radius: 999px; background: rgba(243, 241, 234, 0.1); margin-top: 0.5rem; overflow: hidden; }
+    .progress div { height: 100%; width: 0; background: var(--gold); }
+    .toggle { display: flex; align-items: center; gap: 0.6rem; margin: 0.6rem 0; font-weight: 650; }
+    .toggle input { width: 1.3rem; height: 1.3rem; accent-color: var(--gold); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Curiosity Freak</a>
+    <span class="game">☢️ Critical Mass</span>
+    <span class="spacer"></span>
+    <button id="mute">🔊 Sound on</button>
+    <button data-open-dict>📖 Dictionary</button>
+  </header>
+  <main class="page">
+    <section class="side">
+      <h2>Start a chain reaction</h2>
+      <p class="lead" data-terms>When a neutron hits a uranium-235 nucleus, it can split (fission) and release 2 or 3 new neutrons. If each split causes at least one more, you have a chain reaction.</p>
+      <h3>Levels</h3>
+      <div class="levels" id="levels"></div>
+      <div id="controls"></div>
+      <div class="row">
+        <button id="fire" class="primary big">⚡ Fire neutrons</button>
+        <button id="reset">↺ Reset core</button>
+      </div>
+      <p class="fine" data-terms>Click inside the reactor to fire a single neutron at that spot. A simplified 2D model: real reactors are 3D and far bigger, but the same rules decide whether a chain reaction grows or dies.</p>
+    </section>
+    <section class="stage"><canvas id="cv"></canvas><div id="banner" class="banner hidden"></div></section>
+    <section class="side info" id="info">
+      <div class="goal" id="goal"></div>
+      <div class="kbig" id="kval">k = –</div>
+      <p class="sub" id="kword"></p>
+      <div class="readout">
+        <div><span>Neutrons flying</span><b id="rN">0</b></div>
+        <div><span>Splits per second</span><b id="rP">0</b></div>
+        <div><span>Fuel left</span><b id="rF">100%</b></div>
+        <div><span>Core heat</span><b id="rH">cool</b></div>
+      </div>
+      <canvas id="graph"></canvas>
+      <p class="fine">Gold: neutrons flying (log scale). Last 60 seconds.</p>
+      <div id="explain"></div>
+    </section>
+  </main>
+  <script src="../common/cf.js?v=3"></script>
+  <script src="sim.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firework Forge · Curiosity Freak</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>">
+  <link rel="stylesheet" href="../common/base.css?v=3">
+  <style>
+    .salts { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.45rem; }
+    .salts button { display: flex; align-items: center; gap: 0.5rem; text-align: left; font-size: 0.88rem; }
+    .salts button i { width: 1rem; height: 1rem; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 10px var(--c); background: var(--c); }
+    .salts button.active { color: #0b1426; }
+    .spectrum { height: 2.2rem; border-radius: 10px; margin: 0.6rem 0 0.2rem; position: relative; background: linear-gradient(90deg, #6a00ff 0%, #3d5cff 14%, #00b3ff 24%, #00e07a 36%, #c8ff00 50%, #ffe100 58%, #ff8a00 70%, #ff2a00 84%, #a00000 100%); }
+    .spectrum .line { position: absolute; top: -4px; bottom: -4px; width: 4px; background: #fff; box-shadow: 0 0 8px #fff; border-radius: 2px; }
+    .spectrum .band { position: absolute; top: -4px; bottom: -4px; border: 2px solid #fff; border-radius: 6px; box-shadow: 0 0 8px #fff; }
+    .nm { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--faint); }
+    .queue { display: flex; flex-wrap: wrap; gap: 0.35rem; min-height: 2rem; }
+    .queue span { padding: 0.15rem 0.6rem; border-radius: 999px; background: rgba(243,241,234,0.08); font-size: 0.85rem; }
+    .score { font-size: 2.6rem; font-weight: 800; line-height: 1; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Curiosity Freak</a>
+    <span class="game">🎆 Firework Forge</span>
+    <span class="spacer"></span>
+    <button id="mute">🔊 Sound on</button>
+    <button data-open-dict>📖 Dictionary</button>
+  </header>
+  <main class="page">
+    <section class="side">
+      <h2>Design a firework shell</h2>
+      <p class="lead" data-terms>Pick a burst pattern and up to two metal salts for colour, then launch. Every colour comes from real chemistry.</p>
+      <h3>Pattern</h3>
+      <div class="chips" id="patterns"></div>
+      <h3>Colour: metal salts (pick up to 2)</h3>
+      <div class="salts" id="salts"></div>
+      <div class="slider-row"><label><span>Shell size</span><b id="sizeOut"></b></label><input type="range" id="size" min="1" max="3" step="1" value="2"><div class="ends"><span>small</span><span>large</span></div></div>
+      <div class="slider-row"><label><span data-terms>Burst height</span><b id="heightOut"></b></label><input type="range" id="height" min="80" max="300" step="10" value="180"></div>
+      <div class="slider-row"><label><span>Your distance</span><b id="distOut"></b></label><input type="range" id="dist" min="100" max="2000" step="50" value="600"></div>
+      <div class="row">
+        <button id="launch" class="primary big">🚀 Launch</button>
+        <button id="addShow">➕ Add to show</button>
+      </div>
+      <h3>Your show</h3>
+      <div class="queue" id="queue"></div>
+      <div class="row"><button id="playShow">🎇 Play show</button><button id="clearShow" class="small">Clear</button></div>
+      <h3>Challenge</h3>
+      <div class="row"><button id="mystery">❓ Mystery shell</button><button id="check" disabled>✔ Check my match</button></div>
+    </section>
+    <section class="stage"><canvas id="cv"></canvas><div id="banner" class="banner hidden"></div></section>
+    <section class="side info" id="info"></section>
+  </main>
+  <script src="../common/cf.js?v=3"></script>
+  <script src="app.js"></script>
+</body>
+</html>

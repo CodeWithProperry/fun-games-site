@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atom Kitchen · Curiosity Freak</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Curiosity Freak</a>
+    <span class="game">Atom Kitchen</span>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="forge" class="active">⚛️ Atom Forge</button>
+      <button role="tab" data-tab="lab">🧪 Molecule Lab</button>
+      <button role="tab" data-tab="table">🗂 Periodic Table</button>
+    </nav>
+    <button id="openDict" class="ghost">📖 Dictionary</button>
+  </header>
+
+  <!-- ATOM FORGE: protons, neutrons, electrons, positrons -->
+  <main id="forge" class="tab-page">
+    <section class="side">
+      <h2>Build any atom</h2>
+      <p class="lead" data-terms>Add protons, neutrons, electrons and positrons. Real nuclear physics decides what you get.</p>
+      <div class="counters">
+        <div class="counter" data-p="Z"><span class="dot proton"></span><span class="cname" data-terms>Protons</span>
+          <button class="dec">−</button><input type="number" min="0" max="140" value="1" aria-label="Protons"><button class="inc">+</button></div>
+        <div class="counter" data-p="N"><span class="dot neutron"></span><span class="cname" data-terms>Neutrons</span>
+          <button class="dec">−</button><input type="number" min="0" max="250" value="0" aria-label="Neutrons"><button class="inc">+</button></div>
+        <div class="counter" data-p="E"><span class="dot electron"></span><span class="cname" data-terms>Electrons</span>
+          <button class="dec">−</button><input type="number" min="0" max="140" value="1" aria-label="Electrons"><button class="inc">+</button></div>
+        <div class="counter" data-p="P"><span class="dot positron"></span><span class="cname" data-terms>Positrons</span>
+          <button class="dec">−</button><input type="number" min="0" max="20" value="0" aria-label="Positrons"><button class="inc">+</button></div>
+      </div>
+      <div class="row">
+        <button id="neutral">Make it neutral</button>
+        <button id="stabilise" data-terms>Most stable isotope</button>
+      </div>
+      <h3>Try these</h3>
+      <div class="chips" id="forgePresets"></div>
+      <h3 data-terms>Fuse it with…</h3>
+      <div class="chips" id="fusePartners"></div>
+      <p class="fine" data-terms>Measured values for light and famous nuclei; everything else comes from the liquid-drop model, which is an estimate.</p>
+    </section>
+    <section class="stage"><canvas id="forgeCanvas"></canvas><div id="forgeBanner" class="banner hidden"></div></section>
+    <section class="side info" id="forgeInfo"></section>
+  </main>
+
+  <!-- MOLECULE LAB: any mix of any elements -->
+  <main id="lab" class="tab-page hidden">
+    <section class="side">
+      <h2>Mix any atoms</h2>
+      <p class="lead" data-terms>Tap elements to add atoms, then watch how they bond. Turn up the temperature to see entropy fight the bonds.</p>
+      <div id="miniTable" class="mini-table" aria-label="Pick elements"></div>
+      <div class="tray-head"><h3>In the pot</h3><button id="clearPot" class="small ghost">Empty</button></div>
+      <div id="tray" class="tray"></div>
+      <h3>Recipes</h3>
+      <div class="chips" id="labPresets"></div>
+    </section>
+    <section class="stage">
+      <canvas id="labCanvas"></canvas>
+      <div class="temp">
+        <label for="temp"><span data-terms>Temperature</span> <b id="tempOut"></b></label>
+        <input type="range" id="temp" min="0" max="1000" value="350">
+        <div class="marks" id="tempMarks"></div>
+      </div>
+      <div class="stage-actions"><button id="rearrange" title="Try a different arrangement of the same atoms">↻ Rearrange</button></div>
+    </section>
+    <section class="side info" id="labInfo"></section>
+  </main>
+
+  <!-- PERIODIC TABLE -->
+  <main id="table" class="tab-page hidden">
+    <section class="table-wrap">
+      <div class="table-head">
+        <div>
+          <h2 data-terms>The periodic table</h2>
+          <p class="lead">All 118 elements. Tap one to learn about it.</p>
+        </div>
+        <div class="table-controls">
+          <label>Colour by
+            <select id="colourBy">
+              <option value="block">Family</option>
+              <option value="state">State at the temperature below</option>
+              <option value="en">Electronegativity</option>
+              <option value="year">Year discovered</option>
+            </select>
+          </label>
+          <label id="tableTempWrap" class="hidden"><span data-terms>Temperature</span> <b id="tableTempOut"></b>
+            <input type="range" id="tableTemp" min="0" max="1000" value="350"></label>
+        </div>
+      </div>
+      <div id="bigTable" class="big-table"></div>
+      <div id="legend" class="legend"></div>
+    </section>
+    <aside id="elementCard" class="side info element-card"></aside>
+  </main>
+
+  <!-- DICTIONARY -->
+  <section id="dictionary" class="overlay hidden">
+    <div class="overlay-inner">
+      <header class="page-head">
+        <div><h2>📖 Dictionary</h2><p class="lead">Every science word in Atom Kitchen, in plain words.</p></div>
+        <button id="closeDict">✕ Close</button>
+      </header>
+      <input id="dictSearch" class="search" type="search" placeholder="Search a word…" aria-label="Search the dictionary">
+      <div id="dictGrid" class="dict-grid"></div>
+    </div>
+  </section>
+
+  <!-- 3D viewer -->
+  <section id="viewer3d" class="overlay hidden">
+    <div class="overlay-inner">
+      <header class="page-head"><div><h2 id="v3dTitle">3D</h2><p class="lead" id="v3dNote"></p></div><button id="close3d">✕ Close</button></header>
+      <div id="v3d" class="v3d"></div>
+    </div>
+  </section>
+
+  <div id="tip" class="tip hidden" role="tooltip"></div>
+  <div id="toast" class="hidden"></div>
+
+  <script src="elements.js"></script>
+  <script src="glossary.js"></script>
+  <script src="nuclear.js"></script>
+  <script src="chem.js"></script>
+  <script src="../vendor/rdkit/RDKit_minimal.js"></script>
+  <script src="../vendor/3dmol/3Dmol-min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

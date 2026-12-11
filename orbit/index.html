@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit Garden · Curiosity Freak</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+  <link rel="stylesheet" href="../common/base.css?v=3">
+  <style>.clock { font-size: 3.2rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--gold-hi); line-height: 1; } .stage canvas { cursor: crosshair; }</style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Curiosity Freak</a>
+    <span class="game">🪐 Orbit Garden</span>
+    <span class="spacer"></span>
+    <button data-open-dict>📖 Dictionary</button>
+  </header>
+  <main class="page">
+    <section class="side">
+      <h2>Steer a comet with gravity</h2>
+      <p class="lead" data-terms>The comet always launches the same way. Place up to three planets so their gravity bends its path through all three rings.</p>
+      <div class="card">
+        <h3>How gravity bends paths</h3>
+        <p class="sub" data-terms>Every planet pulls the comet towards it. The pull gets four times weaker each time the distance doubles (the inverse-square law).</p>
+        <p class="sub" data-terms>Pass close and fast for a sharp gravity assist; pass far for a gentle curve. Too close and you crash.</p>
+      </div>
+      <p class="sub">Tap to place a planet, drag to move, tap to remove. You only see the start of the path: predict the rest. Fastest time wins.</p>
+      <div class="row"><button id="launch" class="primary big">🚀 Launch</button></div>
+      <div class="row"><button id="today">📅 Today's sky</button><button id="practice">🎲 Practice</button></div>
+    </section>
+    <section class="stage"><canvas id="cv"></canvas></section>
+    <section class="side info" id="info"></section>
+  </main>
+  <div id="banner" class="banner hidden" style="position:fixed;top:5.4rem"></div>
+  <script src="../common/cf.js?v=3"></script>
+  <script src="app.js"></script>
+</body>
+</html>

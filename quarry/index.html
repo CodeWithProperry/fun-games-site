@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quarry · Curiosity Freak</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💥</text></svg>">
+  <link rel="stylesheet" href="../common/base.css?v=3">
+  <style>
+    .stage { background: linear-gradient(#1b2a4d, #3a4b6e 60%, #4d5a6e); }
+    .score { font-size: 3rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+    .stars { font-size: 1.8rem; letter-spacing: 0.15em; }
+    .budget { display: flex; gap: 0.3rem; font-size: 1.5rem; margin: 0.3rem 0; }
+    .share { font-family: ui-monospace, Menlo, monospace; white-space: pre; font-size: 0.85rem; line-height: 1.1; background: rgba(243,241,234,0.05); padding: 0.6rem; border-radius: 10px; overflow-x: auto; }
+    .legend-row { display: flex; gap: 0.8rem; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
+    .legend-row > span::before { content: ""; display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 3px; margin-right: 0.3rem; vertical-align: -1px; background: var(--c); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Curiosity Freak</a>
+    <span class="game">💥 Quarry</span>
+    <span class="spacer"></span>
+    <button id="mute">🔊 Sound on</button>
+    <button data-open-dict>📖 Dictionary</button>
+  </header>
+  <main class="page">
+    <section class="side">
+      <h2 id="title">Blast the rock into shape</h2>
+      <p class="lead" data-terms>Place explosive charges inside the rock, then detonate. Carve the block into the gold outline using as few charges as possible.</p>
+      <h3>Pick a charge, then click the rock</h3>
+      <div class="chips" id="sizes"></div>
+      <p class="sub" id="budgetText"></p>
+      <div class="budget" id="budget"></div>
+      <div class="row">
+        <button id="boom" class="primary big">💥 Detonate</button>
+        <button id="undo">↶ Remove last</button>
+      </div>
+      <div class="row">
+        <button id="retry">↺ Fresh rock</button>
+        <button id="random">🎲 Random shape</button>
+        <button id="daily">📅 Today's puzzle</button>
+      </div>
+      <h3>The rock</h3>
+      <div class="legend-row" id="rockLegend"></div>
+      <p class="fine" data-terms>Physics in the game: blast pressure falls with the square of distance, solid rock soaks up part of it, rock breaks more easily next to a free face, and damage from several charges adds up.</p>
+    </section>
+    <section class="stage"><canvas id="cv"></canvas><div id="banner" class="banner hidden"></div></section>
+    <section class="side info" id="info"></section>
+  </main>
+  <script src="../common/cf.js?v=3"></script>
+  <script src="app.js"></script>
+</body>
+</html>

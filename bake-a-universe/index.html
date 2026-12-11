@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bake a Universe</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌌</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky"></canvas>
+
+  <!-- 1. The Lab: live preview on the left, dials in the rail -->
+  <section id="setup" class="screen">
+    <div class="preview-label">Live preview: the first second of your universe</div>
+    <aside class="rail">
+      <h1>Bake a Universe</h1>
+      <p class="lead" data-terms>Set three dials at the moment of the Big Bang, then watch 13.8 billion years unfold in one minute.</p>
+      <p class="hint">Underlined words are explained: hover or tap them.</p>
+
+      <div class="seed">
+        <span data-terms>Universe seed</span> <b id="seedLabel">#000000</b>
+        <button id="reroll" class="small" title="New random seed">🎲 New seed</button>
+      </div>
+
+      <div class="dial">
+        <label class="dial-name" for="matter"><span data-terms>Matter vs antimatter</span><output id="matterOut"></output></label>
+        <input type="range" id="matter" min="0" max="100" value="50">
+        <div class="ends"><span>perfectly even</span><span>lots of leftover matter</span></div>
+        <p class="dial-help" id="matterHelp"></p>
+      </div>
+      <div class="dial">
+        <label class="dial-name" for="expansion"><span data-terms>Expansion speed</span><output id="expansionOut"></output></label>
+        <input type="range" id="expansion" min="0" max="100" value="50">
+        <div class="ends"><span>gentle</span><span>explosive</span></div>
+      </div>
+      <div class="dial">
+        <label class="dial-name" for="gravity"><span data-terms>Gravity strength</span><output id="gravityOut"></output></label>
+        <input type="range" id="gravity" min="0" max="100" value="50">
+        <div class="ends"><span>feeble</span><span>crushing</span></div>
+        <p class="dial-help" id="gravityHelp"></p>
+      </div>
+      <div class="tug">
+        <div class="tug-title" data-terms>Tug-of-war: expansion vs gravity</div>
+        <div class="tug-track"><div class="tug-mid"></div><div id="tugKnob" class="tug-knob"></div></div>
+        <div class="ends"><span>expansion ahead</span><span>gravity ahead</span></div>
+        <p class="dial-help" id="tugHelp"></p>
+      </div>
+
+      <div class="row">
+        <button id="bake" class="primary big">Bake it</button>
+        <button id="ours">Try our universe's dials</button>
+      </div>
+      <div class="row">
+        <button id="openMulti">🫧 Your multiverse (<span id="multiCount">0</span>)</button>
+        <button class="openDict">📖 Cosmic Dictionary</button>
+      </div>
+      <p id="sharedNote" class="note hidden"></p>
+    </aside>
+  </section>
+
+  <!-- 2. Watching it bake -->
+  <div id="hud" class="hidden">
+    <div class="topbar">
+      <ol id="timeline" class="timeline"></ol>
+      <div class="controls">
+        <button id="pause" title="Pause or play (Space)">⏸ Pause</button>
+        <button id="speed" title="Speed">⏩ 2×</button>
+        <button id="notes" title="Show or hide the explanations">📝 Hide notes</button>
+        <button id="mute" title="Sound">🔊 Sound on</button>
+        <button id="skip" title="Skip to the result (Esc)">⏭ Skip</button>
+      </div>
+    </div>
+    <aside id="explain" class="explain">
+      <div class="explain-kicker">What's happening</div>
+      <div id="explainEra" class="explain-era"></div>
+      <div id="explainClock" class="explain-clock"></div>
+      <dl id="explainTerms" class="explain-terms"></dl>
+    </aside>
+    <div id="caption" class="caption"></div>
+    <div id="progress"><div id="bar"></div></div>
+  </div>
+
+  <!-- 3. The result -->
+  <section id="result" class="screen hidden">
+    <div class="result-art"><img id="resultImg" alt="Snapshot of your universe"></div>
+    <div class="result-body">
+      <div id="resultName" class="uname"></div>
+      <h2 id="resultTitle"></h2>
+      <p id="resultWhy" class="lead"></p>
+      <ul id="resultStats" class="stats"></ul>
+      <div class="row">
+        <button id="tryFix" class="primary">↻ Try the suggested change</button>
+      </div>
+      <div class="row">
+        <button id="download">⬇ Save postcard</button>
+        <button id="copy">🔗 Copy link</button>
+      </div>
+      <div class="row">
+        <button id="again">Tweak &amp; bake again</button>
+        <button id="toMulti">🫧 Multiverse</button>
+        <button class="openDict">📖 Dictionary</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. The multiverse -->
+  <section id="multiverse" class="screen page hidden">
+    <header class="page-head">
+      <div>
+        <h2 data-terms>🫧 Your Multiverse</h2>
+        <p id="multiStats" class="lead"></p>
+      </div>
+      <div class="row">
+        <button class="back">← Back</button>
+        <button id="mvBake" class="primary">Bake a new one</button>
+      </div>
+    </header>
+    <div class="chips" id="chips">
+      <button data-f="ALL" class="active">All</button>
+      <button data-f="LIFE">🌍 Life</button>
+      <button data-f="BARREN">🌌 No one home</button>
+      <button data-f="CRUNCH">💥 Big Crunch</button>
+      <button data-f="FREEZE">🧊 Big Freeze</button>
+      <button data-f="LIGHT">✨ Pure light</button>
+    </div>
+    <div id="bubbles"></div>
+    <p class="fine">Saved in this browser only. Share any universe with its link.
+      <button id="mvClear" class="small">Clear multiverse</button></p>
+  </section>
+
+  <!-- 5. The Cosmic Dictionary -->
+  <section id="dictionary" class="screen page hidden">
+    <header class="page-head">
+      <div>
+        <h2>📖 Cosmic Dictionary</h2>
+        <p class="lead">Every science word in the game, in plain words. ✓ marks words you have met in a bake.</p>
+      </div>
+      <div class="row"><button class="back">← Back</button></div>
+    </header>
+    <input id="dictSearch" class="search" type="search" placeholder="Search a word…" aria-label="Search the dictionary">
+    <div id="dictGrid" class="dict-grid"></div>
+    <p class="fine">The science is simplified for play. Times and facts in captions are real; how the dials decide the ending is a game model.</p>
+  </section>
+
+  <div id="tip" class="tip hidden" role="tooltip"></div>
+  <div id="toast" class="hidden"></div>
+
+  <script src="glossary.js"></script>
+  <script src="universe.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

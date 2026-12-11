@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calder · Curiosity Freak</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+  <link rel="stylesheet" href="../common/base.css?v=3">
+  <style>
+    .stage { background: radial-gradient(ellipse at 50% 20%, #1d2c52 0%, #08101f 80%); }
+    .clock { font-size: 3.2rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--gold-hi); line-height: 1; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Curiosity Freak</a>
+    <span class="game">⚖️ Calder</span>
+    <span class="spacer"></span>
+    <button data-open-dict>📖 Dictionary</button>
+  </header>
+  <main class="page">
+    <section class="side">
+      <h2>Balance the mobile</h2>
+      <p class="lead" data-terms>Every shape has a hidden weight. Hang all five on the hooks so both beams balance. The tilt is your only clue: a bigger tilt means a bigger imbalance.</p>
+      <div class="card">
+        <h3>How to play</h3>
+        <p class="sub">Tap a shape, then tap a hook. Tap a hanging shape to take it down.</p>
+        <p class="sub" data-terms>A beam balances when the turning effects (torques) on each side are equal: weight × distance from the pivot.</p>
+        <p class="sub" data-terms>The small mobile hangs from the big one, so its total weight counts at its hook.</p>
+      </div>
+      <p class="sub">Fastest time wins. Fewer moves earns style points.</p>
+      <div class="row"><button id="today">📅 Today's mobile</button><button id="practice">🎲 Practice</button></div>
+    </section>
+    <section class="stage"><canvas id="cv"></canvas></section>
+    <section class="side info" id="info"></section>
+  </main>
+  <div id="banner" class="banner hidden" style="position:fixed;top:5.4rem"></div>
+  <script src="../common/cf.js?v=3"></script>
+  <script src="app.js"></script>
+</body>
+</html>
