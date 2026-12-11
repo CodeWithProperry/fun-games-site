@@ -84,6 +84,7 @@
       });
     });
     const wrap = document.createElement('div');
+    wrap.className = 'grid-wrap';
     wrap.append(t);
     const tools = document.createElement('div'); tools.className = 'row'; tools.style.justifyContent = 'center';
     const ac = document.createElement('label'); ac.className = 'sub'; ac.style.display = 'flex'; ac.style.gap = '0.4rem'; ac.style.alignItems = 'center';

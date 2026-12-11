@@ -141,11 +141,11 @@
         const ly = hy + unit * 0.9;
         ctx.strokeStyle = 'rgba(243,241,234,0.55)'; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx, occupant >= 0 ? ly - rItem : hy + unit * 0.35); ctx.stroke();
-        if (occupant >= 0) { drawItem(ctx, occupant, hx, ly, rItem, false); hit.push({ x: hx, y: ly, r: rItem * 1.2, item: occupant }); }
+        if (occupant >= 0) { drawItem(ctx, occupant, hx, ly, rItem, false); hit.push({ x: hx, y: ly, r: Math.max(rItem * 1.2, 22), item: occupant }); }
         else {
           ctx.strokeStyle = sel != null ? '#f0d39a' : 'rgba(240,211,154,0.5)'; ctx.lineWidth = 2.5;
           ctx.beginPath(); ctx.arc(hx, hy + unit * 0.45, unit * 0.12, 0, Math.PI); ctx.stroke();
-          hit.push({ x: hx, y: hy + unit * 0.5, r: unit * 0.45, hook: hookIdx });
+          hit.push({ x: hx, y: hy + unit * 0.5, r: Math.max(unit * 0.45, 22), hook: hookIdx });
         }
         ctx.fillStyle = 'rgba(179,189,208,0.8)'; ctx.font = `600 ${Math.round(unit * 0.2)}px system-ui`; ctx.textAlign = 'center';
         ctx.fillText(String(x > 0 ? '+' + x : x), hx, hy - unit * 0.18);
@@ -166,7 +166,7 @@
     free.forEach((i, k) => {
       const x = W / 2 + (k - (free.length - 1) / 2) * unit * 1.2;
       drawItem(ctx, i, x, trayY, rItem, sel === i);
-      hit.push({ x, y: trayY, r: rItem * 1.2, item: i });
+      hit.push({ x, y: trayY, r: Math.max(rItem * 1.2, 22), item: i });
     });
     if (!free.length && !solved) { ctx.fillStyle = 'rgba(240,211,154,0.85)'; ctx.font = `600 ${Math.round(unit * 0.26)}px system-ui`; ctx.textAlign = 'center'; ctx.fillText('All hung… is it level?', W / 2, trayY + 6); }
     if (solved) { ctx.fillStyle = '#35c495'; ctx.font = `800 ${Math.round(unit * 0.4)}px system-ui`; ctx.textAlign = 'center'; ctx.fillText('⚖️ Perfectly balanced!', W / 2, trayY + 8); }

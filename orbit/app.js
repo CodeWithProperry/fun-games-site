@@ -66,12 +66,12 @@
 
   // ---------- state ----------
   const ch = CF.challenge(), day = CF.dayNumber();
-  let seed, daily, sky, planets = [], started = false, solved = false, t0 = 0, finalTime = 0, launches = 0;
+  let seed, daily, sky, planets = [], started = false, solved = false, t0 = 0, finalTime = 0, launches = 0, down = null, drag = null;
   let run = null; // the comet in flight: { path, got, k, end }
   function load(s, d) {
     seed = s; daily = d;
     sky = makeSky(seed); if (!sky) { seed += 7; sky = makeSky(seed); }
-    planets = []; started = false; solved = false; launches = 0; run = null;
+    planets = []; started = false; solved = false; launches = 0; run = null; down = null; drag = null;
     renderInfo();
     $('banner').classList.add('hidden');
     if (ch.seed === seed) CF.challengeBanner($('banner'), 'Orbit Garden', (x) => fmt(x));
@@ -91,7 +91,6 @@
   const stage = CF.stage($('cv'));
   const view = { ox: 0, oy: 0, s: 1 };
   const toWorld = (e) => { const r = $('cv').getBoundingClientRect(); return [(e.clientX - r.left - view.ox) / view.s, (e.clientY - r.top - view.oy) / view.s]; };
-  let down = null, drag = null;
   $('cv').addEventListener('pointerdown', (e) => {
     if (solved || (run && !run.done)) return;
     const [x, y] = toWorld(e);
@@ -100,16 +99,17 @@
     if (k >= 0) { drag = k; $('cv').setPointerCapture(e.pointerId); }
   });
   $('cv').addEventListener('pointermove', (e) => {
-    if (drag == null) return;
+    if (drag == null || !planets[drag] || !down) return;
     const [x, y] = toWorld(e);
     planets[drag].x = clamp(x, 0.2, WW - 0.03); planets[drag].y = clamp(y, 0.03, WH - 0.03);
     down.moved = true; run = null;
   });
+  $('cv').addEventListener('pointercancel', () => { down = null; drag = null; });
   $('cv').addEventListener('pointerup', (e) => {
-    if (!down || solved) return;
+    if (!down || solved) { down = null; drag = null; return; }
     const [x, y] = toWorld(e);
     if (!started) { started = true; t0 = performance.now(); }
-    if (drag != null) { if (!down.moved) planets.splice(drag, 1); drag = null; }
+    if (drag != null) { if (!down.moved && planets[drag]) planets.splice(drag, 1); drag = null; }
     else if (x > 0.2 && y > 0 && x < WW && y < WH) {
       if (planets.length >= MAX_P) CF.toast('Three planets at most. Drag one, or tap it to remove it.');
       else if (sky.rings.some((r) => Math.hypot(r.x - x, r.y - y) < PR + RING)) CF.toast('Too close to a ring.');

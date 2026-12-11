@@ -17,6 +17,16 @@
   ];
   const TX = CF.terms(TERMS);
   const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const roundRect = (ctx, x, y, w, h, r) => {
+    if (typeof ctx.roundRect === 'function') { ctx.roundRect(x, y, w, h, r); return; }
+    const k = Math.min(r, w / 2, h / 2);
+    ctx.moveTo(x + k, y);
+    ctx.arcTo(x + w, y, x + w, y + h, k);
+    ctx.arcTo(x + w, y + h, x, y + h, k);
+    ctx.arcTo(x, y + h, x, y, k);
+    ctx.arcTo(x, y, x + w, y, k);
+    ctx.closePath();
+  };
 
   const amp = (stones, x, y) => {
     let re = 0, im = 0;
@@ -51,12 +61,12 @@
 
   // ---------- state ----------
   const ch = CF.challenge(), day = CF.dayNumber();
-  let seed, daily, pond, stones = [], started = false, solved = false, t0 = 0, finalTime = 0, drag = null;
+  let seed, daily, pond, stones = [], started = false, solved = false, t0 = 0, finalTime = 0, drag = null, downAt = null;
   function load(s, d) {
     seed = s; daily = d;
     pond = makePond(seed);
     if (!pond) { seed += 1; pond = makePond(seed); }
-    stones = []; started = false; solved = false;
+    stones = []; started = false; solved = false; drag = null; downAt = null;
     renderInfo();
     $('banner').classList.add('hidden');
     if (ch.seed === seed) CF.challengeBanner($('banner'), 'Ripple', (x) => fmt(x));
@@ -76,7 +86,6 @@
   const stage = CF.stage($('cv'));
   const view = { ox: 0, oy: 0, s: 1 };
   const toWorld = (e) => { const r = $('cv').getBoundingClientRect(); return [(e.clientX - r.left - view.ox) / view.s, (e.clientY - r.top - view.oy) / view.s]; };
-  let downAt = null;
   $('cv').addEventListener('pointerdown', (e) => {
     if (solved) return;
     const [x, y] = toWorld(e);
@@ -85,18 +94,19 @@
     if (k >= 0) { drag = k; $('cv').setPointerCapture(e.pointerId); }
   });
   $('cv').addEventListener('pointermove', (e) => {
-    if (drag == null) return;
+    if (drag == null || !stones[drag] || !downAt) return;
     const [x, y] = toWorld(e);
     stones[drag].x = clamp(x, 0.02, WW - 0.02); stones[drag].y = clamp(y, 0.02, WH - 0.02);
     downAt.moved = true;
     check();
   });
+  $('cv').addEventListener('pointercancel', () => { drag = null; downAt = null; });
   $('cv').addEventListener('pointerup', (e) => {
-    if (solved || !downAt) return;
+    if (solved || !downAt) { drag = null; downAt = null; return; }
     const [x, y] = toWorld(e);
     if (!started) { started = true; t0 = performance.now(); }
     CF.audio();
-    if (drag != null) { if (!downAt.moved) { stones.splice(drag, 1); CF.sfx.pop(); } drag = null; }
+    if (drag != null) { if (!downAt.moved && stones[drag]) { stones.splice(drag, 1); CF.sfx.pop(); } drag = null; }
     else if (x > 0 && y > 0 && x < WW && y < WH) {
       if (stones.length >= MAX_STONES) CF.toast('Three stones at most. Drag one, or tap it to take it out.');
       else { stones.push({ x, y, born: performance.now() }); CF.sfx.pop(); }
@@ -132,10 +142,10 @@
     ctx.fillStyle = '#050a16'; ctx.fillRect(0, 0, W, H);
     ctx.save(); ctx.imageSmoothingEnabled = true;
     const rr = 26;
-    ctx.beginPath(); ctx.roundRect(view.ox, view.oy, WW * view.s, WH * view.s, rr); ctx.clip();
+    ctx.beginPath(); roundRect(ctx, view.ox, view.oy, WW * view.s, WH * view.s, rr); ctx.clip();
     ctx.drawImage(field, view.ox, view.oy, WW * view.s, WH * view.s);
     ctx.restore();
-    ctx.strokeStyle = 'rgba(217,178,111,0.5)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(view.ox, view.oy, WW * view.s, WH * view.s, rr); ctx.stroke();
+    ctx.strokeStyle = 'rgba(217,178,111,0.5)'; ctx.lineWidth = 3; ctx.beginPath(); roundRect(ctx, view.ox, view.oy, WW * view.s, WH * view.s, rr); ctx.stroke();
     const X = (x) => view.ox + x * view.s, Y = (y) => view.oy + y * view.s;
     const st = status();
     // lily pads and the frog

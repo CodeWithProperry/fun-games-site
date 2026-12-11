@@ -7,13 +7,13 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕵️</text></svg>">
   <link rel="stylesheet" href="../common/base.css?v=3">
   <style>
-    .stage { background: radial-gradient(ellipse at center, #1a2440 0%, #08101f 80%); overflow: auto; display: flex; align-items: center; justify-content: center; padding: 1.4rem; }
+    .stage { background: radial-gradient(ellipse at center, #1a2440 0%, #08101f 80%); overflow: auto; display: block; padding: 1.4rem; }
     .clues { counter-reset: c; list-style: none; padding: 0; margin: 0.6rem 0; display: grid; gap: 0.45rem; }
     .clues li { counter-increment: c; padding: 0.55rem 0.8rem 0.55rem 2.6rem; position: relative; border-radius: 12px; background: rgba(243,241,234,0.06); cursor: pointer; font-size: 1.02rem; }
     .clues li::before { content: counter(c); position: absolute; left: 0.8rem; top: 0.55rem; color: var(--gold); font-weight: 800; }
     .clues li.done { opacity: 0.4; text-decoration: line-through; }
     .blur { filter: blur(7px); pointer-events: none; user-select: none; }
-    .grid-wrap { display: grid; gap: 0; }
+    .grid-wrap { display: grid; gap: 0; width: max-content; margin: 0 auto; }
     .lg { border-collapse: collapse; font-size: clamp(13px, 1.05vw, 26px); }
     .lg th { font-weight: 650; color: var(--muted); padding: 0.25rem 0.4rem; white-space: nowrap; }
     .lg th.col { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; height: 8.5rem; vertical-align: bottom; }
@@ -31,6 +31,13 @@
     .scene { padding: 0.8rem 1rem; border-radius: 14px; border: 1px solid var(--bad); background: rgba(226,102,79,0.1); margin: 0.6rem 0; }
     .shake { animation: shake 0.4s; }
     @keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+    @media (max-width: 700px) {
+      .stage { padding: 0.8rem; }
+      .lg { font-size: 11px; }
+      .lg td { width: 1.8em; height: 1.8em; }
+      .lg th { padding: 0.15rem 0.25rem; }
+      .lg th.col { height: 6rem; }
+    }
   </style>
 </head>
 <body>

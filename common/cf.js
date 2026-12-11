@@ -9,18 +9,19 @@
     const byKey = {}, alias = {};
     for (const t of TERMS) { byKey[t.key] = t; for (const m of t.match) alias[m.toLowerCase()] = t.key; }
     const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const pattern = new RegExp(`(?<![\\p{L}\\p{N}-])(${Object.keys(alias).sort((a, b) => b.length - a.length).map(esc).join('|')})(?![\\p{L}\\p{N}-])`, 'giu');
+    const pattern = new RegExp(`(^|[^\\p{L}\\p{N}-])(${Object.keys(alias).sort((a, b) => b.length - a.length).map(esc).join('|')})(?![\\p{L}\\p{N}-])`, 'giu');
     function tokenize(text) {
       const out = [], seen = new Set();
       let last = 0, m;
       pattern.lastIndex = 0;
       while ((m = pattern.exec(text))) {
-        const key = alias[m[0].toLowerCase()];
+        const key = alias[m[2].toLowerCase()];
         if (seen.has(key)) continue;
         seen.add(key);
-        if (m.index > last) out.push(text.slice(last, m.index));
-        out.push({ text: m[0], key });
-        last = m.index + m[0].length;
+        const start = m.index + m[1].length;
+        if (start > last) out.push(text.slice(last, start));
+        out.push({ text: m[2], key });
+        last = start + m[2].length;
       }
       if (last < text.length) out.push(text.slice(last));
       return out;
@@ -179,10 +180,10 @@
   /** Read ?seed=…&s=…&n=… from the URL: a friend's challenge on an exact puzzle. */
   function challenge() {
     const q = new URLSearchParams(location.search);
-    const seed = q.get('seed');
+    const seedRaw = q.get('seed'), scoreRaw = q.get('s');
     return {
-      seed: seed != null && /^\d+$/.test(seed) ? +seed : null,
-      score: q.get('s') != null && /^-?\d+$/.test(q.get('s')) ? +q.get('s') : null,
+      seed: seedRaw != null && /^\d{1,10}$/.test(seedRaw) ? +seedRaw : null,
+      score: scoreRaw != null && /^\d{1,9}$/.test(scoreRaw) ? +scoreRaw : null,
       name: (q.get('n') || '').replace(/[^\p{L}\p{N} _.-]/gu, '').slice(0, 20),
     };
   }

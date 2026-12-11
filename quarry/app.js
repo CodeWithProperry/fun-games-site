@@ -71,7 +71,10 @@
 
   function newPuzzle(seed, daily) {
     const r = CF.rng(seed);
-    puzzle = { seed, daily, shape: Math.floor(r() * SHAPES.length), order: [0, 1, 2].sort(() => r() - 0.5), phase: r() * 10 };
+    const shape = Math.floor(r() * SHAPES.length);
+    const order = [0, 1, 2];
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    puzzle = { seed, daily, shape, order, phase: r() * 10 };
     freshRock();
   }
   function freshRock() {
@@ -119,7 +122,7 @@
     const r = $('cv').getBoundingClientRect();
     const i = Math.floor((e.clientX - r.left - view.ox) / view.cs), j = Math.floor((e.clientY - r.top - view.oy) / view.cs);
     if (i < 0 || j < 0 || i >= COLS || j >= ROWS) return;
-    const near = charges.findIndex((c) => Math.hypot(c.i - i, c.j - j) < 2.2);
+    const near = charges.findIndex((c) => Math.hypot(c.i - i, c.j - j) < 3);
     if (near >= 0) { charges.splice(near, 1); renderSide(); return; }
     if (!solid[idx(i, j)]) { CF.toast('Charges go inside the rock.'); return; }
     if (used() + power > BUDGET) { CF.toast('Not enough explosive left. Pick a smaller charge or remove one.'); return; }

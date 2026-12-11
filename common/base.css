@@ -40,7 +40,7 @@ input[type=range] { width: 100%; accent-color: var(--gold); height: 1.8rem; curs
 .side:first-child { border-right: 1px solid var(--line); }
 .side.info { border-left: 1px solid var(--line); }
 .stage { position: relative; overflow: hidden; background: #050a16; }
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 .banner { position: absolute; left: 50%; top: 1.1rem; transform: translateX(-50%); max-width: 90%; padding: 0.7rem 1.2rem; border-radius: 14px; background: rgba(8, 16, 31, 0.86); border: 1px solid var(--gold); font-size: 1.05rem; text-align: center; z-index: 2; }
 
 .verdict { margin: 0.9rem 0; padding: 0.8rem 1rem; border-radius: 14px; border: 1px solid var(--line); background: rgba(243, 241, 234, 0.04); }
